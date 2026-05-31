@@ -13,7 +13,7 @@ import {
   EntretienLevel,
 } from '../entities/entretien.entity';
 import { EntretienAnswerEntity } from '../entities/entretien-answer.entity';
-import { JobOfferEntity } from '../../job-offer/job-offer.entity';
+import { JobOfferEntity } from '../../job-offer/entities/job-offer.entity';
 import { ProfileEntity } from '../../../profile/entities/profile.entity';
 import { QuestionGeneratorService } from './question-generator.service';
 import { AnswerEvaluatorService } from './answer-evaluator.service';

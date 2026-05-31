@@ -6,7 +6,7 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, Not, IsNull } from 'typeorm';
 import Groq from 'groq-sdk';
-import { JobOfferEntity } from '../job-offer/job-offer.entity';
+import { JobOfferEntity } from '../job-offer/entities/job-offer.entity';
 import { LettreMotivationEntity } from './lettre-motivation.entity';
 import { CompanyResearchService } from './company-research.service';
 import { PromptBuilderService } from './prompt-builder.service';

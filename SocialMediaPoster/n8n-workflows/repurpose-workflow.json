@@ -1,0 +1,393 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "mode": "waitForAll",
+        "options": {}
+      },
+      "name": "Wait For All Branches1",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [
+        880,
+        1056
+      ],
+      "id": "6976106a-d7b8-49f9-8e12-9e798296c059"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"error\": true, \"message\": $json[\"error\"][\"message\"] } }}",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "name": "Return Error1",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        864,
+        1328
+      ],
+      "id": "f9d9d420-5ac2-43dd-9c18-a41c672aebce"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "youtube-repurpose",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        1040
+      ],
+      "id": "34b5416d-1b4b-403a-b006-9b032e23ddad",
+      "webhookId": "e8cd6690-bbbe-42f2-af3b-0de13578ab5c"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "video_id",
+              "value": "={{ $json.body.video_data.video_id }}"
+            },
+            {
+              "name": "title",
+              "value": "={{ $json.body.video_data.title }}"
+            },
+            {
+              "name": "description",
+              "value": "={{ $json.body.video_data.description }}"
+            },
+            {
+              "name": "transcript",
+              "value": "={{ $json.body.video_data.transcript }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Extract Video Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        128,
+        1040
+      ],
+      "id": "011d9f62-6a3a-4dcb-b167-ed03f048f723"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "content_text",
+              "value": "={{ $json.body.generated_content.find(item => item.platform === 'linkedin').content_text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Generate LinkedIn Content",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        336,
+        864
+      ],
+      "id": "42fc48e8-3c0a-4605-b0e1-a9c386c9f5f9"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "content_text",
+              "value": "={{ $json.body.generated_content.find(item => item.platform === 'instagram').content_text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Generate Instagram Content",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        336,
+        1040
+      ],
+      "id": "49bd6f43-4f8b-4cb7-a5b7-20a12c77f2d9"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "content_text",
+              "value": "={{ $json.body.generated_content.find(item => item.platform === 'twitter').content_text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Generate Twitter Content",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        336,
+        1200
+      ],
+      "id": "df704f9e-e5a1-4167-9acb-cedcea644a83"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "visual_url",
+              "value": "={{ $json.body.generated_content.find(item => item.platform === 'linkedin').visual_url }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Generate LinkedIn Visual",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        576,
+        864
+      ],
+      "id": "61ce74ac-00bd-4409-8a83-bc29744f7d6a"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "visual_url",
+              "value": "={{ $json.body.generated_content.find(item => item.platform === 'instagram').visual_url }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Generate Instagram Visual",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        576,
+        1040
+      ],
+      "id": "4b66b4f4-95bc-4dc5-b500-d526381b4892"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "visual_url",
+              "value": "={{ $json.body.generated_content.find(item => item.platform === 'twitter').visual_url }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Generate Twitter Visual",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        576,
+        1200
+      ],
+      "id": "1e542f1d-68d2-4bec-861a-a9aebcd10a62"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "linkedin_content",
+              "value": "={{ $node['Generate LinkedIn Content'].json['content_text'] }}"
+            },
+            {
+              "name": "linkedin_visual",
+              "value": "={{ $node['Generate LinkedIn Visual'].json['visual_url'] }}"
+            },
+            {
+              "name": "instagram_content",
+              "value": "={{ $node['Generate Instagram Content'].json['content_text'] }}"
+            },
+            {
+              "name": "instagram_visual",
+              "value": "={{ $node['Generate Instagram Visual'].json['visual_url'] }}"
+            },
+            {
+              "name": "twitter_content",
+              "value": "={{ $node['Generate Twitter Content'].json['content_text'] }}"
+            },
+            {
+              "name": "twitter_visual",
+              "value": "={{ $node['Generate Twitter Visual'].json['visual_url'] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Combine Results",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        1056,
+        1056
+      ],
+      "id": "16bc4bdf-d9b6-48a1-a8e1-ee642c33eec9"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $node['Combine Results'].json }}",
+        "options": {}
+      },
+      "name": "Return Results",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        1248,
+        1056
+      ],
+      "id": "3f5911f2-1f31-4c73-be43-e0acd222d4e3"
+    }
+  ],
+  "connections": {
+    "Wait For All Branches1": {
+      "main": [
+        [
+          {
+            "node": "Combine Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extract Video Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Video Data": {
+      "main": [
+        [
+          {
+            "node": "Generate LinkedIn Content",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Generate Instagram Content",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Generate Twitter Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate LinkedIn Content": {
+      "main": [
+        [
+          {
+            "node": "Generate LinkedIn Visual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Instagram Content": {
+      "main": [
+        [
+          {
+            "node": "Generate Instagram Visual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Twitter Content": {
+      "main": [
+        [
+          {
+            "node": "Generate Twitter Visual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate LinkedIn Visual": {
+      "main": [
+        [
+          {
+            "node": "Wait For All Branches1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Instagram Visual": {
+      "main": [
+        [
+          {
+            "node": "Wait For All Branches1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Generate Twitter Visual": {
+      "main": [
+        [
+          {
+            "node": "Wait For All Branches1",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Combine Results": {
+      "main": [
+        [
+          {
+            "node": "Return Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "a7bf09ed8d422c5f7df6ac391cf28123f6793527bafeb04f67f1266b140d5067"
+  }
+}

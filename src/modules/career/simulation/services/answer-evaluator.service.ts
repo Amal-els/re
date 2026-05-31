@@ -98,7 +98,7 @@ Return ONLY the JSON object, nothing else.
     `;
 
     const completion = await this.groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: 'openai/gpt-oss-120b',
       temperature: 0.3,
       max_tokens: 1024,
       messages: [{ role: 'user', content: prompt }],

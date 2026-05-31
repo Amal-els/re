@@ -19,6 +19,7 @@ import { JobOfferModule } from './modules/career/job-offer/job-offer.module';
 import { SimulationType } from './modules/career/simulation/entities/simulation.entity';
 import { SimulationModule } from './modules/career/simulation/entretien.module';
 import { RoadmapModule } from './modules/career/roadmap/roadmap.module';
+import { HttpModule } from '@nestjs/axios';
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -100,6 +101,7 @@ function getNumberConfig(
         dropSchema: false,
       }),
     }),
+    HttpModule,
     RedisModule,
     CareerModule,
     AuthModule,
@@ -113,7 +115,7 @@ function getNumberConfig(
     JobOfferModule,
     CandidatureModule,
     SimulationModule,
-    RoadmapModule
+    RoadmapModule,
   ],
   controllers: [AppController],
   providers: [AppService],

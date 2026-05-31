@@ -5,7 +5,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { RoadmapEntity } from './roadmap.entity';
 import { UserEntity } from 'src/modules/user/entities/user.entity';
 import { ProfileEntity } from 'src/modules/profile/entities/profile.entity';
-import { JobOfferEntity } from '../job-offer/job-offer.entity';
+import { JobOfferEntity } from '../job-offer/entities/job-offer.entity';
 import { RedisService } from 'src/common/redis/redis.service';
 import { RoadmapMode, RoadmapStatus, StepStatus } from './roadmap.enums';
 import { GenerationParams, RoadmapStep } from './roadmap.types';

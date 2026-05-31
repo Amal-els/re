@@ -3,7 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { CandidatureEntity } from './candidature.entity';
 import { CandidatureController } from './candidature.controller';
 import { CandidatureService } from './candidature.service';
-import { JobOfferEntity } from '../job-offer/job-offer.entity';
+import { JobOfferEntity } from '../job-offer/entities/job-offer.entity';
 import { UserEntity } from '../../user/entities/user.entity';
 
 @Module({

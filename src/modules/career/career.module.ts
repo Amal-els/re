@@ -2,7 +2,7 @@ import { Module } from "@nestjs/common";
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { Simulation } from "./simulation/entities/simulation.entity";
 import { LettreMotivationEntity } from "./lettre-motivation/lettre-motivation.entity";
-import { JobOfferEntity } from "./job-offer/job-offer.entity";
+import { JobOfferEntity } from "./job-offer/entities/job-offer.entity";
 import { CandidatureEntity } from "./candidature/candidature.entity";
 import { RoadmapEntity } from "./roadmap/roadmap.entity";
 import { FeedbackSimulation } from "./simulation/entities/feedback-simulation.entity";

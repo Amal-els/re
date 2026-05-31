@@ -1,6 +1,6 @@
 import { CvEntity } from "src/modules/cv/cv.entity";
 import { Column, Entity, JoinColumn, ManyToOne, OneToOne, PrimaryGeneratedColumn } from "typeorm";
-import { JobOfferEntity } from "../job-offer/job-offer.entity";
+import { JobOfferEntity } from "../job-offer/entities/job-offer.entity";
 import { LettreMotivationEntity } from "../lettre-motivation/lettre-motivation.entity";
 import { UserEntity } from "src/modules/user/entities/user.entity";
 

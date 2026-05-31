@@ -1,5 +1,5 @@
 import { CandidatureEntity } from "src/modules/career/candidature/candidature.entity";
-import { JobOfferEntity } from "src/modules/career/job-offer/job-offer.entity";
+import { JobOfferEntity } from "src/modules/career/job-offer/entities/job-offer.entity";
 import { LettreMotivationEntity } from "src/modules/career/lettre-motivation/lettre-motivation.entity";
 import { RoadmapEntity } from "src/modules/career/roadmap/roadmap.entity";
 import { Simulation } from "src/modules/career/simulation/entities/simulation.entity";

@@ -5,7 +5,7 @@ import { RoadmapService } from './roadmap.service';
 import { RoadmapController } from './roadmap.controller';
 import { UserEntity } from 'src/modules/user/entities/user.entity';
 import { ProfileEntity } from 'src/modules/profile/entities/profile.entity';
-import { JobOfferEntity } from 'src/modules/career/job-offer/job-offer.entity';
+import { JobOfferEntity } from 'src/modules/career/job-offer/entities/job-offer.entity';
 import { RedisModule } from 'src/common/redis/redis.module';
 
 @Module({

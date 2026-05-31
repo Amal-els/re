@@ -6,7 +6,7 @@ import { CompanyResearchService } from './company-research.service';
 import { PromptBuilderService } from './prompt-builder.service';
 import { LettreMotivationEntity } from './lettre-motivation.entity';
 import { ProfileEntity } from '../../profile/entities/profile.entity';
-import { JobOfferEntity } from '../job-offer/job-offer.entity';
+import { JobOfferEntity } from '../job-offer/entities/job-offer.entity';
 import { PdfExportService } from './pdf-export.service';
 import { ProfileModule } from 'src/modules/profile/profile.module';
 

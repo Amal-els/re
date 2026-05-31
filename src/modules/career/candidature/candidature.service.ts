@@ -2,7 +2,7 @@ import { ConflictException, Injectable, NotFoundException } from '@nestjs/common
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CandidatureEntity, CandidatureStatus } from './candidature.entity';
-import { JobOfferEntity } from '../job-offer/job-offer.entity';
+import { JobOfferEntity } from '../job-offer/entities/job-offer.entity';
 import { UserEntity } from '../../user/entities/user.entity';
 
 @Injectable()
